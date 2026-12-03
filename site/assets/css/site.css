@@ -279,7 +279,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     border-radius: 0;
   }
   .resume-sheet .resume-section {
-    margin: 0 0 24px;
+    margin: 0 0 29px;
   }
   .resume-sheet .resume-section h2 {
     margin: 0 0 8px;
@@ -369,7 +369,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
       margin-bottom: 14px;
     }
     html[lang="en"] .resume-sheet .resume-section:not(:last-child) {
-      margin-bottom: 17px;
+      margin-bottom: 23px;
     }
     html[lang="en"] .resume-sheet .resume-entry:not(:last-child) {
       margin-bottom: 10px;
@@ -377,9 +377,6 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     html[lang="en"] .resume-sheet .resume-bullets li + li {
       margin-top: 5px;
     }
-  }
-  .resume-sheet .resume-education {
-    margin-bottom: 12px;
   }
   @media screen and (min-width: 80em) {
     .resume-paper:first-child {
