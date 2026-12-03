@@ -147,14 +147,14 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
   /* One self-hosted serif family covers Chinese, Latin, digits and punctuation. */
   @font-face {
     font-family: "Resume Serif";
-    src: url("../fonts/resume-serif-regular.woff2?v=5dd80eeeac53") format("woff2");
+    src: url("../fonts/resume-serif-regular.woff2?v=738032e2d426") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "Resume Serif";
-    src: url("../fonts/resume-serif-semibold.woff2?v=ee874a4f71af") format("woff2");
+    src: url("../fonts/resume-serif-semibold.woff2?v=97b4f9b572b5") format("woff2");
     font-style: normal;
     font-weight: 600 900;
     font-display: swap;
@@ -460,7 +460,7 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
   }
   @page {
     size: A4;
-    margin: 0;
+    margin: 10mm 0;
   }
   @media print {
     .masthead,
@@ -482,14 +482,24 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     }
     .resume-sheet {
       width: 210mm !important;
-      height: 297mm !important;
-      min-height: 297mm !important;
+      height: auto !important;
+      min-height: 0 !important;
       margin: 0 !important;
       border: 0;
       box-shadow: none;
-      break-inside: avoid;
+      padding-block: 0;
+      break-inside: auto;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
+    }
+    .resume-sheet .resume-continuation {
+      break-before: page;
+    }
+    .resume-sheet .resume-section h2 {
+      break-after: avoid;
+    }
+    .resume-sheet .resume-entry {
+      break-inside: avoid;
     }
   }
   /*main css modified by me*/
