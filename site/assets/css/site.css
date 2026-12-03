@@ -147,14 +147,14 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
   /* One self-hosted serif family covers Chinese, Latin, digits and punctuation. */
   @font-face {
     font-family: "Resume Serif";
-    src: url("../fonts/resume-serif-regular.woff2?v=a7941a61c33f") format("woff2");
+    src: url("../fonts/resume-serif-regular.woff2?v=68c32272ba86") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "Resume Serif";
-    src: url("../fonts/resume-serif-semibold.woff2?v=aee327f764e1") format("woff2");
+    src: url("../fonts/resume-serif-semibold.woff2?v=2364ee8c56b5") format("woff2");
     font-style: normal;
     font-weight: 600 900;
     font-display: swap;
@@ -220,8 +220,8 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
   .resume-paper + .resume-paper {
     margin-top: 26px;
   }
-  .resume-sheet .resume-personal {
-    padding-top: calc(2 * 1lh);
+  .resume-sheet .resume-personal p {
+    text-indent: 2em;
   }
   .resume-sheet h1,
   .resume-sheet h2,
@@ -378,7 +378,13 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
       margin-top: 4px;
     }
   }
+  .resume-sheet .resume-education {
+    margin-bottom: 12px;
+  }
   @media screen and (min-width: 80em) {
+    .resume-paper:first-child {
+      padding-bottom: 20px;
+    }
     .resume-paper {
       min-height: 297mm;
     }
@@ -473,6 +479,12 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     margin: 10mm 0;
   }
   @media print {
+    html[lang="en"] .resume-paper:first-child .resume-header {
+      margin-bottom: 8px;
+    }
+    html[lang="en"] .resume-paper:first-child .resume-bullets li + li {
+      margin-top: 2px;
+    }
     .masthead,
     .sidebar-container,
     .resume-actions {
