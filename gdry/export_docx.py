@@ -110,7 +110,10 @@ def build(font_dir, font_deps=None):
         replacements.append(entry_header(ps[11], campus['name'], campus['role'], campus['dates']))
         replacements.extend(paragraph(ps[10], point, bullet=True) for point in campus['bullets'])
         replacements.append(paragraph(ps[24], '个人评价', '个人评价'))
-        replacements.append(paragraph(ps[20], profile['personal_summary']))
+        personal = paragraph(ps[20], profile['personal_summary'])
+        indent = etree.Element(tag('ind'), {tag('firstLineChars'): '200'})
+        personal.find(tag('pPr')).append(indent)
+        replacements.append(personal)
         for p in ps:
             body.remove(p)
         for i, p in enumerate(replacements):

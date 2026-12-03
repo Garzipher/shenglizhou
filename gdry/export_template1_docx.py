@@ -100,7 +100,7 @@ para(campus['name'] + '   |   ' + campus['role'] + '   |   ' + campus['dates'], 
 for point in campus['bullets']:
     bullet(point)
 heading('个人评价')
-para(profile['personal_summary'])
+para(profile['personal_summary']).paragraph_format.first_line_indent = Pt(21)
 target=ROOT/'site/variants/gdry/Zhou_Shengli_Resume_GDRY_Template1.docx'
 doc.save(target)
 print(target)

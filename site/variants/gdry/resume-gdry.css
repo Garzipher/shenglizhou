@@ -951,6 +951,7 @@ body[data-variant="gdry"] #site-nav .masthead__menu-home-item{display:table-cell
 .resume-sheet[data-template="1"] .resume-bullets li + li{margin-top:6px}
 .resume-sheet[data-template="1"] .resume-paper-first .resume-entry{margin-bottom:20px}
 .resume-sheet[data-template="1"] .resume-paper-first .resume-bullets li + li{margin-top:9px}
+.resume-sheet .resume-personal-summary{text-indent:2em}
 .template-one-abilities{display:none}
 .resume-sheet[data-template="1"] .template-one-abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}
 .resume-sheet[data-template="1"] .resume-skills{display:none}

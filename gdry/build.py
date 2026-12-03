@@ -74,7 +74,7 @@ def build(font_dir, font_deps):
     campus_section += '<div class="resume-entry-row"><strong>' + escape(campus['name']) + '</strong>'
     campus_section += '<span class="resume-role">' + escape(campus['role']) + '</span><time>' + escape(campus['dates']) + '</time></div>'
     campus_section += '<ul class="resume-bullets">' + ''.join('<li>' + escape(point) + '</li>' for point in campus['bullets']) + '</ul></div></section>'
-    summary = '<section class="resume-section"><h2>个人评价</h2><p class="resume-project-summary">' + escape(profile['personal_summary']) + '</p></section>'
+    summary = '<section class="resume-section"><h2>个人评价</h2><p class="resume-project-summary resume-personal-summary">' + escape(profile['personal_summary']) + '</p></section>'
     sheet.extend([html.fromstring(campus_section), html.fromstring(summary)])
     sheet.insert(1, html.fromstring('<p class="resume-gdry-summary">' + escape(profile['summary']) + '</p>'))
     first = html.Element('div', {'class': 'resume-paper resume-paper-first'})
