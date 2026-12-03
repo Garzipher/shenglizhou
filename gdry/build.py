@@ -18,6 +18,12 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
+def download_href(filename):
+    path = ASSETS / filename
+    href = 'variants/gdry/' + filename
+    return href + '?v=' + digest(path) if path.exists() else href
+
+
 def bullets(values):
     result = []
     for text, emphasis in values:
@@ -63,8 +69,13 @@ def build(font_dir, font_deps):
     for label, value in profile['skills']:
         skills += '<li><strong>' + escape(label) + '：</strong>' + escape(value) + '</li>'
     replace_body(sections[3], skills + '</ul>')
-    summary = '<section class="resume-section template-one-summary"><h2>个人总结</h2><p>具备医疗、企业 QMS 与车载系统测试及交付经验，关注业务需求理解、功能验证与上线保障，能够结合业务场景梳理问题并跟进解决。参与个人项目需求与功能规划、UI 方案及交互验收，运用 AI 工具和自动化技术支持协作与迭代。</p></section>'
-    sheet.insert(sheet.index(sections[3]), html.fromstring(summary))
+    campus = profile['campus']
+    campus_section = '<section class="resume-section"><h2>校园经历</h2><div class="resume-entry">'
+    campus_section += '<div class="resume-entry-row"><strong>' + escape(campus['name']) + '</strong>'
+    campus_section += '<span class="resume-role">' + escape(campus['role']) + '</span><time>' + escape(campus['dates']) + '</time></div>'
+    campus_section += '<ul class="resume-bullets">' + ''.join('<li>' + escape(point) + '</li>' for point in campus['bullets']) + '</ul></div></section>'
+    summary = '<section class="resume-section"><h2>个人评价</h2><p class="resume-project-summary">' + escape(profile['personal_summary']) + '</p></section>'
+    sheet.extend([html.fromstring(campus_section), html.fromstring(summary)])
     sheet.insert(1, html.fromstring('<p class="resume-gdry-summary">' + escape(profile['summary']) + '</p>'))
     first = html.Element('div', {'class': 'resume-paper resume-paper-first'})
     second = html.Element('div', {'class': 'resume-paper resume-paper-second'})
@@ -72,12 +83,12 @@ def build(font_dir, font_deps):
         (second if node is sections[2] or len(second) else first).append(node)
     sheet.extend([first, second])
     downloads = []
-    for label, filename in [('PDF', 'Zhou_Shengli_Resume_GDRY_Template1.pdf'), ('Word', 'Zhou_Shengli_Resume_GDRY_Template1.docx')]:
-        path = ASSETS / filename
-        href = 'variants/gdry/' + filename
-        if path.exists():
-            href += '?v=' + digest(path)
-        downloads.append('<a class="resume-download" href="' + href + '" download="周圣力_个人简历_GDRY.' + path.suffix[1:] + '">下载简历（' + label + '）</a>')
+    for label, extension in [('PDF', 'pdf'), ('Word', 'docx')]:
+        navy = download_href('Zhou_Shengli_Resume_GDRY_Template1.' + extension)
+        compact = download_href('Zhou_Shengli_Resume_GDRY.' + extension)
+        downloads.append('<a class="resume-download" href="' + navy + '" data-navy-href="' + navy
+                         + '" data-compact-href="' + compact + '" download="周圣力_个人简历_GDRY.'
+                         + extension + '">下载简历（' + label + '）</a>')
     selector = '<label class="template-picker">简历模板 <select id="resume-template" aria-label="选择简历模板"><option value="1">简历模板 1</option><option value="2">简历模板 2</option></select></label>'
     replace_body(document.xpath('//div[@class="resume-actions"]')[0], selector + ''.join(downloads))
     sheet.set('data-template', '1')

@@ -46,9 +46,12 @@ def heading(text):
     for k,v in {'val':'single','sz':'5','space':'3','color':'22374A'}.items(): bottom.set(qn('w:'+k),v)
     borders.append(bottom);pPr.append(borders)
 
-def bullet(text, emphasis):
+def bullet(text, emphasis=None):
     p=doc.add_paragraph(); p.paragraph_format.left_indent=Mm(4); p.paragraph_format.first_line_indent=Mm(-3)
     p.add_run('•  ')
+    if not emphasis:
+        p.add_run(text)
+        return
     before,_,after=text.partition(emphasis)
     p.add_run(before);p.add_run(emphasis).bold=True;p.add_run(after)
 
@@ -76,8 +79,6 @@ project=profile['project']
 para(project['name']+'   |   '+project['role'],True)
 para(project['skills'])
 for text,emphasis in project['bullets']: bullet(text,emphasis)
-heading('个人总结')
-para('具备医疗、企业 QMS 与车载系统测试及交付经验，关注业务需求理解、功能验证与上线保障，能够结合业务场景梳理问题并跟进解决。参与个人项目需求与功能规划、UI 方案及交互验收，运用 AI 工具和自动化技术支持协作与迭代。')
 heading('专业技能')
 abilities = ['需求理解与业务沟通', '功能规划与方案梳理', '交互验收与问题跟进', '上线保障与交付验证']
 ability_table=doc.add_table(rows=0,cols=2); ability_table.autofit=False
@@ -93,6 +94,13 @@ for index in range(0,len(abilities),2):
         p.add_run().add_picture(data,width=Mm(22))
 para('AI 与技术工具：Codex Agent、Skill、Python、Pytest、Midscene、Apifox、SQL / MySQL、Linux、Git、Jenkins',before=4)
 para('语言能力：英语四级')
+campus = profile['campus']
+heading('校园经历')
+para(campus['name'] + '   |   ' + campus['role'] + '   |   ' + campus['dates'], True)
+for point in campus['bullets']:
+    bullet(point)
+heading('个人评价')
+para(profile['personal_summary'])
 target=ROOT/'site/variants/gdry/Zhou_Shengli_Resume_GDRY_Template1.docx'
 doc.save(target)
 print(target)

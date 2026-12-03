@@ -27,6 +27,22 @@ def emphasized(text, phrase):
     return escape(before) + '<strong>' + escape(phrase) + '</strong>' + escape(after)
 
 
+def update_job_header(item, job):
+    title = item.xpath('.//div[@class="content-div"]')[0]
+    (title[0] if len(title) else title).text = job['role'] + '，' + job['company']
+    for badge, date in zip(item.xpath('.//time'), (job['start'], job['end'])):
+        if date == '至今':
+            badge.attrib.pop('datetime', None)
+            badge[0].text = badge[1].text = None
+            badge[2].text = date
+            continue
+        year, month, *day = date.split('.')
+        badge.set('datetime', date.replace('.', '-'))
+        badge[0].text = day[0] if day else ''
+        badge[1].text = str(int(month)) + '月'
+        badge[2].text = year
+
+
 def prepare(document, filename, description):
     document.find('body').set('data-variant', 'gdry')
     for li in document.xpath('//ul[contains(@class,"author__urls")]/li[i[contains(@class,"fa-location-arrow") or contains(@class,"fa-birthday-cake")]]'):
@@ -81,6 +97,17 @@ def build_pages(site, profile, resume_document):
     intro[0].text = '周圣力，毕业于岭南师范学院数据科学与大数据技术专业。' + profile['summary']
     intro[1].text = '工作中注重理解业务需求与实际使用场景，具备测试设计、问题分析、自动化验证和交付支持经验。善于运用 Python、Codex Agent 等工具改进工作流程，通过梳理问题、验证结果和跨团队协作推动问题解决。对软件技术与 AI 应用保持兴趣，希望持续学习和探索，用技术解决实际问题。'
     intro[2].text = '个人项目 RainSoul 从自己的长篇写作需求出发，负责需求拆分、UI 方案和验收要求，通过 Codex Agent 推进实现，并跟进 Git 版本迭代与问题修复。'
+    timeline = section.xpath('./h1[@id="work-experience"]/following-sibling::ul[1]')[0]
+    for item, job in zip(timeline, profile['work']):
+        update_job_header(item, job)
+    for item in list(timeline)[len(profile['work']):]:
+        timeline.remove(item)
+    campus = profile['campus']
+    campus_entry = '<a href="career-gdry.html#campus-experience">' + escape(campus['name']) + '</a>'
+    campus_entry += ' · ' + escape(campus['role']) + ' · ' + escape(campus['dates'])
+    project_heading = section.xpath('./h1[@id="project-experience"]')[0]
+    project_heading.addprevious(html.fromstring('<h1>校园经历</h1>'))
+    project_heading.addprevious(html.fromstring('<ul class="date-ul"><li>' + campus_entry + '</li></ul>'))
     documents['index-gdry.html'] = home
 
     about = template('index')
@@ -91,17 +118,20 @@ def build_pages(site, profile, resume_document):
 
     career = template('career')
     headers = content(career).xpath('./ul[contains(@class,"date-ul")]')
-    assert len(headers) == len(profile['work'])
+    assert len(headers) >= len(profile['work'])
     section = content(career)
     for child in list(section):
         section.remove(child)
     section.text = None
     for header, job in zip(headers, profile['work']):
-        title = header.xpath('.//div[@class="content-div"]/strong')[0]
-        title.text = job['role'] + '，' + job['company']
+        update_job_header(header, job)
         section.append(header)
         points = html.fromstring('<ul>' + ''.join('<li>' + emphasized(*item) + '</li>' for item in job['bullets']) + '</ul>')
         section.append(points)
+    section.append(html.fromstring('<h1 id="campus-experience">校园经历</h1>'))
+    section.append(html.fromstring('<p><strong>' + escape(campus['name']) + '</strong> · '
+                                   + escape(campus['role']) + ' · ' + escape(campus['dates']) + '</p>'))
+    section.append(html.fromstring('<ul>' + ''.join('<li>' + escape(point) + '</li>' for point in campus['bullets']) + '</ul>'))
     documents['career-gdry.html'] = career
 
     skills = template('skills')
@@ -110,7 +140,7 @@ def build_pages(site, profile, resume_document):
         ('迭代验证', '测试方案与数据准备、业务场景与用例设计、缺陷复现与复测、版本公告及热修复跟进。'),
         ('接口与数据', 'Apifox、SQL / MySQL；接口验证、业务结果核对及基础并发验证。'),
         ('自动化与 AI 应用', 'Python、Pytest、Playwright、Allure、Midscene；Codex Agent、测试 Skill 配置、用例及缺陷证据模板。'),
-        ('系统与设备', 'Linux、Git、Jenkins、uiautomator2、ADB、CAN、ZCANPRO；嵌入式验证与台架压测。'),
+        ('系统与移动端', 'Linux、Git、Jenkins、uiautomator2、ADB，用于版本跟踪、回归执行和移动端调试。'),
     ]
     fill(content(skills), '<h1 id="technical-skills">专业技能</h1><ul>'
          + ''.join('<li><strong>' + escape(label) + '：</strong>' + escape(text) + '</li>' for label, text in groups)

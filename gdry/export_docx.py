@@ -51,6 +51,16 @@ def paragraph(template, text, emphasis=None, bullet=False):
         run(text)
     return p
 
+
+def entry_header(template, name, role, dates):
+    header = deepcopy(template)
+    name_field, role_field, dates_field = header.findall('.//' + tag('t'))
+    name_field.text = name
+    role_field.text = role
+    dates_field.text = dates
+    return header
+
+
 def build(font_dir, font_deps=None):
     if font_deps:
         sys.path.insert(0, str(font_deps))
@@ -63,9 +73,6 @@ def build(font_dir, font_deps=None):
     with ZipFile(source) as z:
         tree = etree.fromstring(z.read('word/document.xml'))
         body = tree.find(tag('body'))
-        # Keep the compact template on one page after adding the platform entry.
-        margins = body.find(tag('sectPr')).find(tag('pgMar'))
-        margins.set(tag('bottom'), '300')
         ps = body.findall(tag('p'))
         assert len(ps) == 27 and ''.join(ps[0].itertext()).startswith('周圣力')
         replacements = [deepcopy(p) for p in ps[:3]]
@@ -84,10 +91,13 @@ def build(font_dir, font_deps=None):
         replacements.extend(education)
         replacements.append(deepcopy(ps[7]))
         for i, job in enumerate(profile['work']):
-            replacements.append(deepcopy(ps[[8, 11, 15][i]]))
+            replacements.append(entry_header(ps[[8, 11, 15][i]], job['company'], job['role'], job['start'] + ' – ' + job['end']))
             for j, (text, bold) in enumerate(job['bullets']):
                 replacements.append(paragraph(ps[9 if j == 0 else 10], text, bold, True))
-        replacements.append(deepcopy(ps[18]))
+        project_heading = deepcopy(ps[18])
+        project_properties = project_heading.find(tag('pPr'))
+        project_properties.find(tag('spacing')).addprevious(etree.Element(tag('pageBreakBefore')))
+        replacements.append(project_heading)
         replacements.append(deepcopy(ps[19]))
         replacements.append(paragraph(ps[20], profile['project']['skills']))
         for i, (text, bold) in enumerate(profile['project']['bullets']):
@@ -95,6 +105,12 @@ def build(font_dir, font_deps=None):
         replacements.append(paragraph(ps[24], '专业技能', '专业技能'))
         for i, (label, text) in enumerate(profile['skills']):
             replacements.append(paragraph(ps[25 if i == 0 else 26], label + '：' + text, label + '：', True))
+        campus = profile['campus']
+        replacements.append(paragraph(ps[24], '校园经历', '校园经历'))
+        replacements.append(entry_header(ps[11], campus['name'], campus['role'], campus['dates']))
+        replacements.extend(paragraph(ps[10], point, bullet=True) for point in campus['bullets'])
+        replacements.append(paragraph(ps[24], '个人评价', '个人评价'))
+        replacements.append(paragraph(ps[20], profile['personal_summary']))
         for p in ps:
             body.remove(p)
         for i, p in enumerate(replacements):

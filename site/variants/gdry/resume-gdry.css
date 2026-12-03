@@ -147,14 +147,14 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
   /* One self-hosted serif family covers Chinese, Latin, digits and punctuation. */
   @font-face {
     font-family: "Resume Serif";
-    src: url("resume-serif-regular.woff2?v=488fcf0661ca") format("woff2");
+    src: url("resume-serif-regular.woff2?v=5719a37a4583") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
   }
   @font-face {
     font-family: "Resume Serif";
-    src: url("resume-serif-semibold.woff2?v=4ea3b0344f93") format("woff2");
+    src: url("resume-serif-semibold.woff2?v=f273549d52d2") format("woff2");
     font-style: normal;
     font-weight: 600 900;
     font-display: swap;
@@ -934,6 +934,7 @@ body[data-variant="gdry"] #site-nav .masthead__menu-home-item{display:table-cell
 .resume-sheet[data-template="1"]{height:auto;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;line-height:1.68}
 .resume-sheet[data-template="1"] .resume-paper-first{line-height:1.84}
 .resume-sheet[data-template="2"] .resume-paper{display:contents}
+.resume-sheet[data-template="2"] .resume-paper-first .resume-section:last-child{margin-bottom:18px}
 .resume-sheet[data-template="1"] .resume-paper{box-sizing:border-box;width:100%;min-height:297mm;padding:0 34px 36px;background:#fff;border:1px solid #dedede;box-shadow:0 0 0 8px #f1f1f1,0 1px 8px rgb(0 0 0 / 12%)}
 .resume-sheet[data-template="1"] .resume-paper-first{border-top:7px solid #c7b5a6;margin-bottom:28px}
 .resume-sheet[data-template="1"] .resume-paper-second{padding-top:38px}
@@ -951,8 +952,6 @@ body[data-variant="gdry"] #site-nav .masthead__menu-home-item{display:table-cell
 .resume-sheet[data-template="1"] .resume-paper-first .resume-entry{margin-bottom:20px}
 .resume-sheet[data-template="1"] .resume-paper-first .resume-bullets li + li{margin-top:9px}
 .template-one-abilities{display:none}
-.template-one-summary{display:none}
-.resume-sheet[data-template="1"] .template-one-summary{display:block}
 .resume-sheet[data-template="1"] .template-one-abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 24px}
 .resume-sheet[data-template="1"] .resume-skills{display:none}
 .resume-sheet[data-template="1"] .ability-row{display:grid;grid-template-columns:minmax(0,1fr) 82px;align-items:center;gap:10px;font-size:13px}
@@ -963,7 +962,15 @@ body[data-variant="gdry"] #site-nav .masthead__menu-home-item{display:table-cell
 @media(max-width:46.875em){.resume-sheet[data-template="1"] .template-one-abilities{grid-template-columns:1fr}.resume-sheet[data-template="1"] .ability-row{font-size:14px}}
 @media(max-width:46.875em){.resume-sheet[data-template="1"] .resume-paper{min-height:0;padding:0 12px 24px;box-shadow:none;border:0}.resume-sheet[data-template="1"] .resume-paper-first{border-top:7px solid #c7b5a6;margin-bottom:18px}.resume-sheet[data-template="1"] .resume-paper-second{padding-top:20px}}
 @media(max-width:46.875em){.resume-actions .template-picker{width:100%;margin-right:0}.resume-sheet[data-template="1"]{padding:0 12px 24px;font-size:14px;line-height:1.6}.resume-sheet[data-template="1"] .resume-header{display:block;min-height:112px;margin:0 -12px 14px;padding:14px 12px 14px 96px}.resume-sheet[data-template="1"] .resume-photo{top:12px;left:12px;width:68px}.resume-sheet[data-template="1"] .resume-name{font-size:22px}.resume-sheet[data-template="1"] .resume-meta{font-size:12px;overflow-wrap:anywhere}}
-@media print{.resume-sheet[data-template="1"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:46.875em){.resume-actions .resume-download{font-size:12px;padding-left:8px;padding-right:8px}}
 @media(max-width:46.875em){.resume-sheet[data-template="1"]{padding:0}}
-@media print{.resume-actions,.author__avatar,.author__name,.author__urls{display:none!important}.resume-sheet[data-template="1"]{width:210mm;height:auto;min-height:297mm;margin:0;padding:0 14mm 14mm;box-shadow:none;border:0;font-size:15px;line-height:1.55;overflow:visible;break-after:auto}.resume-sheet[data-template="1"] .resume-header{margin:0 -14mm 10mm;padding:18mm 14mm 14mm 48mm;min-height:43mm}.resume-sheet[data-template="1"] .resume-photo{top:10mm;left:14mm;width:25mm}.resume-sheet[data-template="1"] .resume-section{break-inside:auto;margin-bottom:8mm}.resume-sheet[data-template="1"] .resume-entry{break-inside:avoid;margin-bottom:5mm}.resume-sheet[data-template="1"] .resume-section h2{break-after:avoid}.resume-sheet[data-template="1"] .resume-entry-row{break-after:avoid}}
+@media print {
+  .resume-sheet[data-template] {height:auto!important;min-height:0!important;break-inside:auto}
+  .resume-sheet[data-template="2"] {padding-block:0}
+  .resume-sheet[data-template="2"] .resume-paper {display:block;padding-block:10mm}
+  .resume-sheet[data-template="1"] .resume-paper {min-height:0;margin:0;border:0;box-shadow:none}
+  .resume-sheet[data-template="1"] .resume-paper-first {border-top:7px solid #c7b5a6;line-height:1.68}
+  .resume-sheet .resume-paper-first {break-after:page}
+  .resume-sheet .resume-entry {break-inside:avoid}
+  .resume-sheet .resume-section h2 {break-after:avoid}
+}
