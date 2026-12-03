@@ -194,14 +194,8 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     --resume-muted: #565656;
     width: 210mm;
     max-width: 100%;
-    min-height: 297mm;
-    height: auto;
     margin: 12px auto;
-    padding: 32px 34px 38px;
-    background: #fff;
     color: var(--resume-ink);
-    border: 1px solid #dedede;
-    box-shadow: 0 0 0 8px #f1f1f1, 0 1px 8px rgb(0 0 0 / 12%);
     font-family: "Resume Serif", "Noto Serif SC", "Songti SC", SimSun, serif;
     font-size: 13px;
     line-height: 1.55;
@@ -215,6 +209,19 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     -webkit-text-size-adjust: 100%;
     text-align: left;
     overflow-wrap: break-word;
+  }
+  .resume-paper {
+    box-sizing: border-box;
+    padding: 32px 34px 38px;
+    background: #fff;
+    border: 1px solid #dedede;
+    box-shadow: 0 0 0 8px #f1f1f1, 0 1px 8px rgb(0 0 0 / 12%);
+  }
+  .resume-paper + .resume-paper {
+    margin-top: 26px;
+  }
+  .resume-sheet .resume-personal {
+    padding-top: calc(2 * 1lh);
   }
   .resume-sheet h1,
   .resume-sheet h2,
@@ -358,9 +365,6 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     line-height: 1.45;
   }
   @media screen and (min-width: 80em), print {
-    html[lang="en"] .resume-sheet {
-      padding-top: 28px;
-    }
     html[lang="en"] .resume-sheet .resume-header {
       margin-bottom: 14px;
     }
@@ -374,22 +378,28 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
       margin-top: 4px;
     }
   }
-  @media screen and (max-width: 79.999em) {
-    .resume-sheet {
-      height: auto;
-      min-height: 0;
+  @media screen and (min-width: 80em) {
+    .resume-paper {
+      min-height: 297mm;
+    }
+    html[lang="en"] .resume-paper {
+      padding-top: 28px;
     }
   }
   @media (max-width: 46.875em) {
     .resume-sheet {
-      height: auto;
-      min-height: 0;
       margin: 0 auto;
-      padding: 18px 6px 24px;
-      border: 0;
-      box-shadow: none;
       font-size: 14px;
       line-height: 1.6;
+    }
+    .resume-paper {
+      padding: 18px 6px 0;
+      border: 0;
+      box-shadow: none;
+    }
+    .resume-paper + .resume-paper {
+      margin-top: 0;
+      padding-bottom: 24px;
     }
     html[lang="en"] .resume-sheet {
       font-size: 14px;
@@ -482,17 +492,17 @@ a:focus{outline:thin dotted #f89406;outline:5px auto #f89406;outline-offset:-2px
     }
     .resume-sheet {
       width: 210mm !important;
-      height: auto !important;
-      min-height: 0 !important;
       margin: 0 !important;
-      border: 0;
-      box-shadow: none;
-      padding-block: 0;
-      break-inside: auto;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
     }
-    .resume-sheet .resume-continuation {
+    .resume-paper {
+      padding: 0 34px;
+      border: 0;
+      box-shadow: none;
+    }
+    .resume-paper + .resume-paper {
+      margin-top: 0;
       break-before: page;
     }
     .resume-sheet .resume-section h2 {
