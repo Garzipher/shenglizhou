@@ -75,7 +75,7 @@ def prepare(document, filename, description):
         node.getparent().remove(node)
     main = document.get_element_by_id('main')
     main.set('data-variant', 'gdry')
-    main.set('data-page', filename.removesuffix('-gdry.html'))
+    main.set('data-page', filename[:-len('-gdry.html')])
     label = next(label for label, route in ROUTES.items() if route == filename)
     document.find('head/title').text = '周圣力 - ' + label + ' | GDRY'
     if filename == 'resume-gdry.html':
@@ -108,6 +108,12 @@ def build_pages(site, profile, resume_document):
     project_heading = section.xpath('./h1[@id="project-experience"]')[0]
     project_heading.addprevious(html.fromstring('<h1>校园经历</h1>'))
     project_heading.addprevious(html.fromstring('<ul class="date-ul"><li>' + campus_entry + '</li></ul>'))
+    testing_project = profile['testing_project']
+    projects_list = section.xpath('./h1[@id="project-experience"]/following-sibling::ul[1]')[0]
+    for entry in projects_list.xpath('./li[a[@href="projects.html#ai-testing-platform"]]'):
+        projects_list.remove(entry)
+    projects_list.insert(0, html.fromstring('<li><a href="projects-gdry.html#ai-testing-platform">' + escape(testing_project['name'])
+                                         + '</a> · ' + escape(testing_project['role']) + '</li>'))
     documents['index-gdry.html'] = home
 
     about = template('index')
@@ -155,5 +161,11 @@ def build_pages(site, profile, resume_document):
     fill(content(projects), '<ul class="date-ul"><li style="line-height:1.8;"><div style="margin-bottom:15px;"><strong style="font-size:1.1rem;color:#023e8a;">'
          + escape(project['name']) + '</strong></div><div class="project-skills" style="color:#555;margin-bottom:15px;">'
          + escape(project['skills']) + '</div>' + blocks + '</li></ul>')
+    testing_points = ''.join('<li>' + emphasized(*item) + '</li>' for item in testing_project['bullets'])
+    testing_entry = '<li id="ai-testing-platform" style="line-height:1.8;margin-bottom:24px;">'
+    testing_entry += '<div style="margin-bottom:15px;"><strong style="font-size:1.1rem;color:#023e8a;">' + escape(testing_project['name']) + '</strong></div>'
+    testing_entry += '<div class="project-skills" style="color:#555;margin-bottom:15px;">' + escape(testing_project['skills']) + '</div>'
+    testing_entry += '<ul>' + testing_points + '</ul></li>'
+    content(projects).xpath('./ul')[0].insert(0, html.fromstring(testing_entry))
     documents['projects-gdry.html'] = projects
     return {filename: prepare(document, filename, profile['summary']) for filename, document in documents.items()}

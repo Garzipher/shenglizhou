@@ -75,10 +75,13 @@ for job in profile['work']:
         bullet(text,emphasis)
         doc.paragraphs[-1].paragraph_format.space_after = Pt(3)
 heading('项目经历')
-project=profile['project']
-para(project['name']+'   |   '+project['role'],True)
-para(project['skills'])
-for text,emphasis in project['bullets']: bullet(text,emphasis)
+for project in (profile['testing_project'], profile['project']):
+    title = para(project['name']+'   |   '+project['role'],True,before=5)
+    title.paragraph_format.keep_with_next = True
+    stack = para(project['skills'])
+    stack.paragraph_format.keep_with_next = True
+    for text, emphasis in project['bullets']:
+        bullet(text,emphasis)
 heading('专业技能')
 abilities = ['需求理解与业务沟通', '功能规划与方案梳理', '交互验收与问题跟进', '上线保障与交付验证']
 ability_table=doc.add_table(rows=0,cols=2); ability_table.autofit=False

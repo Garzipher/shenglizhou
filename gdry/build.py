@@ -57,10 +57,11 @@ def build(font_dir, font_deps):
         work += '<span class="resume-role">' + escape(job['role']) + '</span><time>' + escape(job['start'] + ' – ' + job['end']) + '</time></div>'
         work += bullets(job['bullets']) + '</div>'
     replace_body(sections[1], '<h2>工作经历</h2>' + work)
-    project = profile['project']
-    body = '<h2>项目经历</h2><div class="resume-entry"><div class="resume-entry-row resume-project-row"><strong>' + escape(project['name']) + '</strong>'
-    body += '<span class="resume-role">' + escape(project['role']) + '</span></div><p class="resume-technologies">' + escape(project['skills']) + '</p>'
-    body += bullets(project['bullets']) + '</div>'
+    body = '<h2>项目经历</h2>'
+    for project in (profile['testing_project'], profile['project']):
+        body += '<div class="resume-entry"><div class="resume-entry-row resume-project-row"><strong>' + escape(project['name']) + '</strong>'
+        body += '<span class="resume-role">' + escape(project['role']) + '</span></div><p class="resume-technologies">' + escape(project['skills']) + '</p>'
+        body += bullets(project['bullets']) + '</div>'
     replace_body(sections[2], body)
     skills = '<h2>专业技能</h2><div class="template-one-abilities">'
     for label, width in [('需求理解与业务沟通', 78), ('功能规划与方案梳理', 72), ('交互验收与问题跟进', 84), ('上线保障与交付验证', 80)]:

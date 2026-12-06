@@ -74,7 +74,9 @@ def build(font_dir, font_deps=None):
         tree = etree.fromstring(z.read('word/document.xml'))
         body = tree.find(tag('body'))
         ps = body.findall(tag('p'))
-        assert len(ps) == 27 and ''.join(ps[0].itertext()).startswith('周圣力')
+        assert ''.join(ps[0].itertext()).startswith('周圣力')
+        rain = next(i for i, item in enumerate(ps) if ''.join(item.itertext()).startswith('RainSoul'))
+        skills = next(i for i, item in enumerate(ps) if ''.join(item.itertext()) == '技能')
         replacements = [deepcopy(p) for p in ps[:3]]
         summary = paragraph(ps[9], profile['summary'])
         pr = summary.find(tag('pPr'))
@@ -98,19 +100,24 @@ def build(font_dir, font_deps=None):
         project_properties = project_heading.find(tag('pPr'))
         project_properties.find(tag('spacing')).addprevious(etree.Element(tag('pageBreakBefore')))
         replacements.append(project_heading)
-        replacements.append(deepcopy(ps[19]))
-        replacements.append(paragraph(ps[20], profile['project']['skills']))
-        for i, (text, bold) in enumerate(profile['project']['bullets']):
-            replacements.append(paragraph(ps[21 if i == 0 else 22], text, bold, True))
-        replacements.append(paragraph(ps[24], '专业技能', '专业技能'))
+        personal_project = deepcopy(ps[rain])
+        project_fields = personal_project.findall('.//' + tag('t'))
+        for project in (profile['testing_project'], profile['project']):
+            project_fields[0].text = project['name']
+            project_fields[1].text = project['role']
+            replacements.append(deepcopy(personal_project))
+            replacements.append(paragraph(ps[rain + 1], project['skills']))
+            for i, (text, bold) in enumerate(project['bullets']):
+                replacements.append(paragraph(ps[rain + (2 if i == 0 else 3)], text, bold, True))
+        replacements.append(paragraph(ps[skills], '专业技能', '专业技能'))
         for i, (label, text) in enumerate(profile['skills']):
-            replacements.append(paragraph(ps[25 if i == 0 else 26], label + '：' + text, label + '：', True))
+            replacements.append(paragraph(ps[skills + 1 + i], label + '：' + text, label + '：', True))
         campus = profile['campus']
-        replacements.append(paragraph(ps[24], '校园经历', '校园经历'))
+        replacements.append(paragraph(ps[skills], '校园经历', '校园经历'))
         replacements.append(entry_header(ps[11], campus['name'], campus['role'], campus['dates']))
         replacements.extend(paragraph(ps[10], point, bullet=True) for point in campus['bullets'])
-        replacements.append(paragraph(ps[24], '个人评价', '个人评价'))
-        personal = paragraph(ps[20], profile['personal_summary'])
+        replacements.append(paragraph(ps[skills], '个人评价', '个人评价'))
+        personal = paragraph(ps[rain + 1], profile['personal_summary'])
         indent = etree.Element(tag('ind'), {tag('firstLineChars'): '200'})
         personal.find(tag('pPr')).append(indent)
         replacements.append(personal)
