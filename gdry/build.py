@@ -60,7 +60,7 @@ def build(font_dir, font_deps):
     body = '<h2>项目经历</h2>'
     for project in (profile['testing_project'], profile['project']):
         body += '<div class="resume-entry"><div class="resume-entry-row resume-project-row"><strong>' + escape(project['name']) + '</strong>'
-        body += '<span class="resume-role">' + escape(project['role']) + '</span></div><p class="resume-technologies">' + escape(project['skills']) + '</p>'
+        body += '<time>' + escape(project['dates']) + '</time></div><p class="resume-technologies">' + escape(project['skills']) + '</p>'
         body += bullets(project['bullets']) + '</div>'
     replace_body(sections[2], body)
     skills = '<h2>专业技能</h2><div class="template-one-abilities">'

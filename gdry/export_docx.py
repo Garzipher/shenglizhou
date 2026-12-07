@@ -104,7 +104,7 @@ def build(font_dir, font_deps=None):
         project_fields = personal_project.findall('.//' + tag('t'))
         for project in (profile['testing_project'], profile['project']):
             project_fields[0].text = project['name']
-            project_fields[1].text = project['role']
+            project_fields[1].text = project['dates']
             replacements.append(deepcopy(personal_project))
             replacements.append(paragraph(ps[rain + 1], project['skills']))
             for i, (text, bold) in enumerate(project['bullets']):

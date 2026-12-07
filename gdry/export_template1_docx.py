@@ -76,7 +76,7 @@ for job in profile['work']:
         doc.paragraphs[-1].paragraph_format.space_after = Pt(3)
 heading('项目经历')
 for project in (profile['testing_project'], profile['project']):
-    title = para(project['name']+'   |   '+project['role'],True,before=5)
+    title = para(project['name']+'   |   '+project['dates'],True,before=5)
     title.paragraph_format.keep_with_next = True
     stack = para(project['skills'])
     stack.paragraph_format.keep_with_next = True

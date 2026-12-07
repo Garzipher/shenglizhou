@@ -113,7 +113,7 @@ def build_pages(site, profile, resume_document):
     for entry in projects_list.xpath('./li[a[@href="projects.html#ai-testing-platform"]]'):
         projects_list.remove(entry)
     projects_list.insert(0, html.fromstring('<li><a href="projects-gdry.html#ai-testing-platform">' + escape(testing_project['name'])
-                                         + '</a> · ' + escape(testing_project['role']) + '</li>'))
+                                         + '</a> · <time>' + escape(testing_project['dates']) + '</time></li>'))
     documents['index-gdry.html'] = home
 
     about = template('index')
@@ -159,11 +159,11 @@ def build_pages(site, profile, resume_document):
     for title, item in zip(['项目背景', '开发协作与验收', '数据与安全'], project['bullets']):
         blocks += '<div style="margin-left:15px;margin-bottom:10px;"><strong style="color:#0077b6;">' + title + '</strong><p style="margin:5px 0 10px 10px;">' + emphasized(*item) + '</p></div>'
     fill(content(projects), '<ul class="date-ul"><li style="line-height:1.8;"><div style="margin-bottom:15px;"><strong style="font-size:1.1rem;color:#023e8a;">'
-         + escape(project['name']) + '</strong></div><div class="project-skills" style="color:#555;margin-bottom:15px;">'
+         + escape(project['name']) + '</strong> · <time>' + escape(project['dates']) + '</time></div><div class="project-skills" style="color:#555;margin-bottom:15px;">'
          + escape(project['skills']) + '</div>' + blocks + '</li></ul>')
     testing_points = ''.join('<li>' + emphasized(*item) + '</li>' for item in testing_project['bullets'])
     testing_entry = '<li id="ai-testing-platform" style="line-height:1.8;margin-bottom:24px;">'
-    testing_entry += '<div style="margin-bottom:15px;"><strong style="font-size:1.1rem;color:#023e8a;">' + escape(testing_project['name']) + '</strong></div>'
+    testing_entry += '<div style="margin-bottom:15px;"><strong style="font-size:1.1rem;color:#023e8a;">' + escape(testing_project['name']) + '</strong> · <time>' + escape(testing_project['dates']) + '</time></div>'
     testing_entry += '<div class="project-skills" style="color:#555;margin-bottom:15px;">' + escape(testing_project['skills']) + '</div>'
     testing_entry += '<ul>' + testing_points + '</ul></li>'
     content(projects).xpath('./ul')[0].insert(0, html.fromstring(testing_entry))
