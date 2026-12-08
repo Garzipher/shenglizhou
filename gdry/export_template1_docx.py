@@ -67,7 +67,6 @@ for text in ['籍贯：广东阳东   ·   居住地：广东广州   ·   出�
 heading('教育背景')
 para('（本科）岭南师范学院',True)
 para('数据科学与大数据技术                                      2021.09 – 2025.07')
-bullet('GPA：3.2/5','GPA：')
 heading('工作经历')
 for job in profile['work']:
     para(job['company']+'   |   '+job['role']+'   |   '+job['start']+' – '+job['end'],True,before=7)

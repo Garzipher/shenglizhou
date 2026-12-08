@@ -78,7 +78,7 @@ def build(font_dir, font_deps=None):
         rain = next(i for i, item in enumerate(ps) if ''.join(item.itertext()).startswith('RainSoul'))
         skills = next(i for i, item in enumerate(ps) if ''.join(item.itertext()) == '技能')
         replacements = [deepcopy(p) for p in ps[:3]]
-        summary = paragraph(ps[9], profile['summary'])
+        summary = paragraph(ps[8], profile['summary'])
         pr = summary.find(tag('pPr'))
         for name in ['tabs', 'ind']:
             item = pr.find(tag(name))
@@ -88,15 +88,15 @@ def build(font_dir, font_deps=None):
         spacing.set(tag('before'), '280')
         spacing.set(tag('after'), '0')
         replacements.append(summary)
-        education = [deepcopy(p) for p in ps[3:7]]
+        education = [deepcopy(p) for p in ps[3:6]]
         education[0].find(tag('pPr')).find(tag('spacing')).set(tag('before'), '180')
         replacements.extend(education)
-        replacements.append(deepcopy(ps[7]))
+        replacements.append(deepcopy(ps[6]))
         for i, job in enumerate(profile['work']):
-            replacements.append(entry_header(ps[[8, 11, 15][i]], job['company'], job['role'], job['start'] + ' – ' + job['end']))
+            replacements.append(entry_header(ps[[7, 10, 14][i]], job['company'], job['role'], job['start'] + ' – ' + job['end']))
             for j, (text, bold) in enumerate(job['bullets']):
-                replacements.append(paragraph(ps[9 if j == 0 else 10], text, bold, True))
-        project_heading = deepcopy(ps[18])
+                replacements.append(paragraph(ps[8 if j == 0 else 9], text, bold, True))
+        project_heading = deepcopy(ps[17])
         project_properties = project_heading.find(tag('pPr'))
         project_properties.find(tag('spacing')).addprevious(etree.Element(tag('pageBreakBefore')))
         replacements.append(project_heading)
@@ -114,8 +114,8 @@ def build(font_dir, font_deps=None):
             replacements.append(paragraph(ps[skills + 1 + i], label + '：' + text, label + '：', True))
         campus = profile['campus']
         replacements.append(paragraph(ps[skills], '校园经历', '校园经历'))
-        replacements.append(entry_header(ps[11], campus['name'], campus['role'], campus['dates']))
-        replacements.extend(paragraph(ps[10], point, bullet=True) for point in campus['bullets'])
+        replacements.append(entry_header(ps[10], campus['name'], campus['role'], campus['dates']))
+        replacements.extend(paragraph(ps[9], point, bullet=True) for point in campus['bullets'])
         replacements.append(paragraph(ps[skills], '个人评价', '个人评价'))
         personal = paragraph(ps[rain + 1], profile['personal_summary'])
         indent = etree.Element(tag('ind'), {tag('firstLineChars'): '200'})
